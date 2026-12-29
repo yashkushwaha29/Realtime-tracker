@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title> Real-Time tracking App </title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="/css/styles.css">
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    </head>
+    <body>
+        <div id="map"></div>
+        <button id="current-location-button" type="button" title="Show my current location" aria-label="Show my current location">
+            <span aria-hidden="true">◎</span>
+            <span>My location</span>
+        </button>
+        <div class="route-panel">
+            <h1>Route Planner</h1>
+            <div class="destination-search">
+                <input
+                    id="destination-input"
+                    type="search"
+                    placeholder="Type a place, then press Enter"
+                    autocomplete="off"
+                >
+                <div id="search-results" role="listbox"></div>
+            </div>
+            <p id="route-status">Click on the map to mark your destination.</p>
+            <div id="route-list"></div>
+            <div id="journey-box" class="journey-box" hidden>
+                <span class="journey-label">Ready to travel</span>
+                <strong id="journey-distance">--</strong>
+                <p id="journey-next">Select a route, then start your journey.</p>
+                <button id="start-journey" type="button">Start journey</button>
+            </div>
+            <button id="clear-route" type="button" disabled>Clear route</button>
+        </div>
+        <script src="/socket.io/socket.io.js"></script>
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+        <script src="/js/script.js"></script>
+    
+    </body>
+</html>
